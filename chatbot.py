@@ -7,6 +7,7 @@ HANDOFF_WORDS = ["address", "payment", "card"]
 class SupportChatbot:
     """A mock support chatbot. Its replies come from simple rules, not from AI."""
 
+
     def __init__(self, name, instructions, order_tool, stock_tool):
         """Set up one chatbot with its own name, instructions, tools, and history."""
         self.name = name
@@ -21,7 +22,7 @@ class SupportChatbot:
         reply = self.choose_reply(user_message)
         self.history.append({"role": "assistant", "content": reply})
         return reply
-   
+
     def choose_reply(self, user_message):
         """Use a rule when one applies. Otherwise ask the model."""
         text = user_message.lower()
@@ -39,7 +40,7 @@ class SupportChatbot:
         if reply is None:
             return "Sorry, I can't answer that right now. Please try again in a moment."
         return reply
-   
+
     def needs_human(self, text):
         """Return True if the message is about something a person must handle."""
         for word in HANDOFF_WORDS:
@@ -71,13 +72,11 @@ class SupportChatbot:
         count = self.stock_tool.count_for(product)
         return f"We have {count} of the {product} in stock."
 
-    def __init__(self, name, instructions, order_tool, stock_tool, model):
-            """Set up one chatbot with its own name, instructions, tools, model, and history."""
-            self.name = name
-            self.instructions = instructions
-            self.order_tool = order_tool
-            self.stock_tool = stock_tool
-            self.model = model
-            self.history = []
-    
-
+    def __init__(self, name, instructions, tools, model):
+        self.name = name
+        self.instructions = instructions
+        self.tools = tools
+        self.order_tool = tools.order_tool
+        self.stock_tool = tools.stock_tool
+        self.model = model
+        self.history = []
